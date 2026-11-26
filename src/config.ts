@@ -7,7 +7,7 @@ export const SITE: Site = {
   desc: "Randiantech — AI consulting, enterprise AI training, and staff augmentation for companies building the future.",
   title: "Randiantech",
   ogImage: "og.png",
-  lightAndDarkMode: true,
+  lightAndDarkMode: false,
 };
 
 export const LOCALE = {

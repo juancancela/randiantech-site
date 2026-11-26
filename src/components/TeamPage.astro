@@ -1,0 +1,443 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import EditorialHero from "./EditorialHero.astro";
+import EditorialDoodle from "./EditorialDoodle.astro";
+import ContactCTA from "./ContactCTA.astro";
+import SocialIcon from "./SocialIcon.astro";
+import { staff } from "../data/team";
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+const t = es
+  ? {
+      kicker: "LAS PERSONAS DETRÁS DEL TRABAJO",
+      title: "Experiencia que transforma. Impacto que perdura.",
+      description:
+        "Ingenieros, arquitectos y líderes técnicos. Nos gusta construir, compartir lo que sabemos y resolver problemas juntos.",
+      anchor: "Conocé al equipo",
+      leadership: "Al frente, y a tu lado.",
+      leadershipDesc:
+        "Los cofundadores que acompañan el trabajo y las relaciones con nuestros clientes.",
+      cofounder: "Cofundador",
+      engineers: "Las personas que lo hacen posible.",
+      engineersDesc:
+        "Del primer diseño a la última prueba, cada especialidad aporta su mirada.",
+      working: "Así compartimos el trabajo.",
+      principles: [
+        [
+          "Cerca de tu equipo.",
+          "Comunicación directa y horarios compatibles con nuestros clientes en América.",
+        ],
+        [
+          "Curiosidad compartida.",
+          "Revisamos ideas, aprendemos entre nosotros y compartimos las decisiones.",
+        ],
+        [
+          "De principio a entrega.",
+          "Ingeniería y calidad trabajando juntas durante todo el desarrollo.",
+        ],
+      ],
+    }
+  : {
+      kicker: "THE PEOPLE BEHIND THE WORK",
+      title: "Experience that transforms. Impact that lasts.",
+      description:
+        "Engineers, architects and technical leaders. We like building things, sharing what we know and figuring out problems together.",
+      anchor: "Meet the people",
+      leadership: "Leading, and working alongside you.",
+      leadershipDesc:
+        "The co-founders behind the work and our relationships with clients.",
+      cofounder: "Co-founder",
+      engineers: "The people who make it happen.",
+      engineersDesc:
+        "From the first design to the final test, every discipline brings a different perspective.",
+      working: "How we work together.",
+      principles: [
+        [
+          "Close to your team.",
+          "Direct communication and time zones that overlap with our clients across the Americas.",
+        ],
+        [
+          "Shared curiosity.",
+          "We review ideas, learn from one another and share the thinking behind our decisions.",
+        ],
+        [
+          "From start to delivery.",
+          "Engineering and quality working together throughout the development process.",
+        ],
+      ],
+    };
+const leaders = [
+  {
+    name: "Juan Carlos Cancela",
+    role: "CEO",
+    image: "/images/people/juan-cancela.jpg",
+    url: "https://juancancela.work/",
+    desc: es
+      ? "Ingeniería de software, arquitectura y desarrollo de productos en distintas industrias."
+      : "Software engineering, architecture and product development across industries.",
+  },
+  {
+    name: "Guillermo Ismael Mulvihill",
+    role: "COO",
+    image: "/images/people/guillermo-mulvihill-v3.png",
+    url: "https://www.linkedin.com/in/guillermo-ismael-mulvihill-965384b8/",
+    desc: es
+      ? "Operaciones, liderazgo de equipos y experiencia en finanzas e inversiones."
+      : "Operations, team leadership and experience in finance and investment.",
+  },
+];
+---
+
+<Layout
+  title={`${es ? "Equipo" : "Our team"} | Randiantech`}
+  description={t.description}
+>
+  <Header activeNav="team" /><main id="main-content" class="team-page">
+    <EditorialHero
+      kicker={t.kicker}
+      title={t.title}
+      description={t.description}
+      image="/images/editorial/our-team.png"
+      alt={es
+        ? "Ilustración de un equipo colaborando en una solución."
+        : "Illustration of a team working through a solution together."}
+      anchor="#people"
+      anchorLabel={t.anchor}
+    />
+    <section class="leadership" id="people">
+      <div class="section-heading">
+        <h2>{t.leadership}</h2><p>{t.leadershipDesc}</p>
+      </div><div class="leaders">
+        {
+          leaders.map(person => (
+            <a
+              class="leader"
+              href={person.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <>
+                <div class="portrait">
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    width="400"
+                    height="400"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="leader-copy">
+                  <>
+                    <p class="role">
+                      {person.role} &amp; {t.cofounder}
+                    </p>
+                    <h3>{person.name}</h3>
+                    <p class="bio">{person.desc}</p>
+                    <span class="profile-link">
+                      <SocialIcon name="linkedin" />
+                      {es ? "Ver perfil" : "View profile"}{" "}
+                      <span aria-hidden="true">↗</span>
+                    </span>
+                  </>
+                </div>
+              </>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+    <section class="roster">
+      <div class="section-heading">
+        <h2>{t.engineers}</h2><p>{t.engineersDesc}</p>
+      </div><div class="roster-grid">
+        {
+          staff.map((person, index) => (
+            <a
+              class="member"
+              href={person.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <>
+                <span class="member-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <>
+                    <h3>{person.name}</h3>
+                    <p class="member-role">{person.position}</p>
+                    <p class="skills">{person.desc}</p>
+                  </>
+                </div>
+                <span class="profile-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+    <section class="team-notes">
+      <h2>{t.working}</h2><div class="notes-grid">
+        {
+          t.principles.map(([title, description], index) => (
+            <article>
+              <>
+                <EditorialDoodle
+                  kind={(["compass", "plant", "notes"] as const)[index]}
+                />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+    <ContactCTA locale={locale} />
+  </main><Footer />
+</Layout>
+<style>
+  .team-page {
+    padding: 0 32px;
+  }
+  .team-page section {
+    max-width: 1376px;
+  }
+  h2 {
+    font-size: clamp(38px, 4vw, 58px);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+  .leadership {
+    border-top: 1px solid #ded8d2;
+    padding: 60px 24px 70px;
+    scroll-margin-top: 120px;
+  }
+  .section-heading {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 40px;
+  }
+  .section-heading > p {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #6b6671;
+    max-width: 420px;
+  }
+  .leaders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .leader {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .portrait {
+    position: relative;
+  }
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(1);
+    border-radius: 50% 47% 44% 48%;
+  }
+  .portrait small {
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    color: #8a818e;
+    margin-top: 9px;
+  }
+  .role {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #7a7083;
+    text-transform: uppercase;
+  }
+  .leader h3 {
+    font:
+      500 31px/1.1 Georgia,
+      serif;
+    letter-spacing: -0.035em;
+    margin: 12px 0;
+  }
+  .bio {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #6b6671;
+  }
+  .profile-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 17px;
+    font-size: 13px;
+    color: #2430f4;
+  }
+  .profile-link :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .leader:hover h3,
+  .member:hover h3 {
+    color: #2430f4;
+  }
+  .roster {
+    padding: 25px 24px 80px;
+  }
+  .roster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+  }
+  .member {
+    display: flex;
+    gap: 20px;
+    padding: 26px 0;
+    border-top: 1px solid #ded8d2;
+  }
+  .member-index {
+    font-size: 11px;
+    color: #a19aa7;
+    padding-top: 5px;
+  }
+  .member h3 {
+    font-size: 22px;
+    letter-spacing: -0.025em;
+    transition: color 0.2s;
+  }
+  .member-role {
+    font-size: 13px;
+    color: #6e6579;
+    margin-top: 5px;
+  }
+  .skills {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #8d8595;
+    margin-top: 9px;
+    max-width: 420px;
+  }
+  .profile-arrow {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #2430f4;
+    font-size: 23px;
+  }
+  .team-page .team-notes {
+    background: #faf0d7;
+    border-radius: 25px;
+    padding: 48px;
+    margin-bottom: 80px;
+  }
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px;
+    margin-top: 30px;
+  }
+  .notes-grid h3 {
+    font:
+      500 29px/1.12 Georgia,
+      serif;
+    letter-spacing: -0.025em;
+    margin: 18px 0 14px;
+  }
+  .notes-grid p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #686055;
+  }
+  @media (max-width: 1100px) {
+    .leader {
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+    }
+    .leader h3 {
+      font-size: 27px;
+    }
+    .leaders {
+      gap: 30px;
+    }
+    .section-heading {
+      gap: 40px;
+    }
+  }
+  @media (max-width: 800px) {
+    .leaders {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .leader {
+      grid-template-columns: 160px 1fr;
+    }
+    .roster-grid {
+      column-gap: 30px;
+    }
+    .notes-grid {
+      gap: 28px;
+    }
+    .team-page .team-notes {
+      padding: 32px;
+    }
+    .member h3 {
+      font-size: 20px;
+    }
+  }
+  @media (max-width: 600px) {
+    .team-page {
+      padding: 0 20px;
+    }
+    .section-heading {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .leadership {
+      padding: 40px 0 45px;
+    }
+    .leader {
+      grid-template-columns: 115px 1fr;
+      gap: 22px;
+    }
+    .leader h3 {
+      font-size: 28px;
+    }
+    .roster {
+      padding: 20px 0 40px;
+    }
+    .roster-grid,
+    .notes-grid {
+      grid-template-columns: 1fr;
+    }
+    .notes-grid {
+      gap: 30px;
+    }
+    .notes-grid article + article {
+      border-top: 1px solid #ddd0b2;
+      padding-top: 25px;
+    }
+    .team-page .team-notes {
+      padding: 28px;
+      margin-bottom: 44px;
+    }
+    .member {
+      padding: 23px 0;
+    }
+    .member h3 {
+      font-size: 22px;
+    }
+  }
+</style>

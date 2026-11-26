@@ -1,0 +1,505 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import SocialIcon from "./SocialIcon.astro";
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+const t = es
+  ? {
+      title: "Las buenas ideas empiezan con una conversación.",
+      intro:
+        "¿Un proyecto en mente? ¿Un proceso que podría funcionar mejor? Contanos. Nos gusta resolver cosas.",
+      topic: "Me interesa…",
+      topics: [
+        "Desarrollo con IA",
+        "Capacitación",
+        "Sumar talento",
+        "Algo más",
+      ],
+      first: "Nombre",
+      last: "Apellido",
+      email: "Tu email",
+      message: "Contanos un poco",
+      placeholder:
+        "Qué querés construir, dónde está el desafío o qué necesita tu equipo…",
+      send: "Enviar mensaje",
+      sending: "Enviando…",
+      success: "¡Gracias por escribirnos! Tu mensaje fue enviado.",
+      error:
+        "No pudimos enviar el mensaje. Intentá otra vez o escribinos a hello@randiantech.com.",
+      direct: "¿Preferís escribirnos directamente?",
+    }
+  : {
+      title: "Good ideas start with a conversation.",
+      intro:
+        "A project in mind? A process that could work better? Tell us about it. We like figuring things out.",
+      topic: "I’m interested in…",
+      topics: [
+        "AI development",
+        "Team training",
+        "Engineering talent",
+        "Something else",
+      ],
+      first: "First name",
+      last: "Last name",
+      email: "Your email",
+      message: "Tell us a little",
+      placeholder:
+        "What you want to build, where you’re stuck, or what your team needs…",
+      send: "Send message",
+      sending: "Sending…",
+      success: "Thanks for reaching out! Your message has been sent.",
+      error:
+        "We couldn’t send your message. Please try again or email hello@randiantech.com.",
+      direct: "Prefer to write directly?",
+    };
+---
+
+<Layout
+  title={`${es ? "Contacto" : "Contact"} | Randiantech`}
+  description={t.intro}
+>
+  <Header activeNav="contact" />
+  <main id="main-content" class="contact-page">
+    <section class="contact-layout">
+      <div class="contact-intro">
+        <p class="editorial-kicker">{es ? "CONTACTO" : "SAY HELLO"}</p>
+        <h1>{t.title}</h1><p class="intro-text">{t.intro}</p>
+        <div class="conversation-art">
+          <img
+            src="/images/editorial/conversation.png"
+            alt={es
+              ? "Ilustración de una mujer conversando por teléfono."
+              : "Illustration of a woman having a phone conversation."}
+            width="1254"
+            height="1254"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+      <div class="contact-workspace">
+        <form
+          id="contact-form"
+          data-locale={locale}
+          data-send={t.send}
+          data-sending={t.sending}
+          data-success={t.success}
+          data-error={t.error}
+        >
+          <fieldset class="topics">
+            <legend>{t.topic}</legend><div class="topic-options">
+              {
+                t.topics.map((topic, index) => (
+                  <label>
+                    <>
+                      <input
+                        type="radio"
+                        name="topic"
+                        value={topic}
+                        data-interest={
+                          ["development", "training", "talent", "other"][index]
+                        }
+                      />
+                      <span>{topic}</span>
+                    </>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <div class="names">
+            <div class="field">
+              <label for="firstName"
+                >{t.first} <span aria-hidden="true">*</span></label
+              ><input
+                id="firstName"
+                name="firstName"
+                autocomplete="given-name"
+                maxlength="100"
+                required
+              />
+            </div><div class="field">
+              <label for="lastName"
+                >{t.last} <span aria-hidden="true">*</span></label
+              ><input
+                id="lastName"
+                name="lastName"
+                autocomplete="family-name"
+                maxlength="100"
+                required
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email"
+              >{t.email} <span aria-hidden="true">*</span></label
+            ><input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="comments"
+              >{t.message} <span aria-hidden="true">*</span></label
+            ><textarea
+              id="comments"
+              name="comments"
+              rows="4"
+              placeholder={t.placeholder}
+              maxlength="6000"
+              required></textarea>
+          </div>
+          <button type="submit" id="contact-submit" class="editorial-button"
+            ><span>{t.send}</span><span aria-hidden="true">↗</span></button
+          >
+          <p id="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <div class="direct-contact">
+          <p>{t.direct}</p><a
+            class="email-link"
+            href="mailto:hello@randiantech.com"
+            ><SocialIcon name="mail" />hello@randiantech.com <span
+              aria-hidden="true">↗</span
+            ></a
+          ><div class="social-links">
+            <a
+              href="https://www.linkedin.com/company/randiantech"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><SocialIcon name="linkedin" />LinkedIn <span aria-hidden="true"
+                >↗</span
+              ></a
+            ><a
+              href="https://github.com/randiantech"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><SocialIcon name="github" />GitHub <span aria-hidden="true"
+                >↗</span
+              ></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .contact-page {
+    padding: 0 32px;
+  }
+  .contact-layout {
+    max-width: 1328px;
+    padding: 64px 0 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(48px, 7vw, 120px);
+  }
+  .editorial-kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 26px;
+    font-weight: 600;
+    color: #696a76;
+  }
+  h1 {
+    font-size: clamp(48px, 5.3vw, 78px);
+    line-height: 1.04;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .intro-text {
+    font-size: 21px;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-top: 28px;
+    color: #555864;
+  }
+  .conversation-art {
+    max-width: 400px;
+    margin: 30px auto 0;
+    position: relative;
+  }
+  .conversation-art img {
+    width: 100%;
+    height: auto;
+  }
+  .art-caption {
+    font:
+      italic 19px Georgia,
+      serif;
+    text-align: center;
+    color: #68637e;
+    margin-top: 10px;
+  }
+  .contact-workspace {
+    padding-top: 12px;
+  }
+  h2 {
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 500;
+  }
+  .form-note {
+    font-size: 12px;
+    color: #747480;
+    margin-top: 12px;
+  }
+  .topics {
+    margin: 0 0 40px;
+    border: 0;
+    padding: 0;
+  }
+  legend {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  .topic-options {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .topic-options label {
+    cursor: pointer;
+    position: relative;
+  }
+  .topic-options input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .topic-options span {
+    display: block;
+    border: 1px solid #d6d2dd;
+    border-radius: 40px;
+    padding: 13px 19px;
+    font-size: 15px;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .topic-options input:checked + span {
+    background: #eae3fa;
+    border-color: #7b6aa2;
+    color: #28213e;
+  }
+  .topic-options input:focus-visible + span {
+    outline: 2px solid #2430f4;
+    outline-offset: 3px;
+  }
+  .topic-options span:hover {
+    border-color: #7b6aa2;
+  }
+  .names {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  .field {
+    margin-bottom: 26px;
+  }
+  .field label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+  .field label span {
+    color: #89818e;
+  }
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #aaa6b0;
+    border-radius: 0;
+    padding: 10px 0 12px;
+    font-size: 17px;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-bottom: 2px solid #2430f4;
+  }
+  .field textarea::placeholder {
+    color: #8c8892;
+    font-size: 15px;
+  }
+  #contact-submit {
+    min-width: 200px;
+  }
+  #form-status {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-top: 16px;
+    padding: 12px;
+    border-left: 2px solid #2430f4;
+    background: #eee9f6;
+  }
+  #form-status[data-state="error"] {
+    border-color: #b83927;
+    background: #fff0e8;
+  }
+  .after-send {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #797580;
+    max-width: 390px;
+    margin-top: 18px;
+  }
+  .direct-contact {
+    margin-top: 40px;
+    border-top: 1px solid #dedad3;
+    padding-top: 26px;
+  }
+  .direct-contact > p {
+    font-size: 13px;
+    color: #77717d;
+    margin-bottom: 14px;
+  }
+  .email-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(16px, 1.65vw, 23px);
+    letter-spacing: -0.02em;
+  }
+  .social-links {
+    display: flex;
+    gap: 30px;
+    margin-top: 24px;
+  }
+  .social-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .direct-contact a:hover {
+    color: #2430f4;
+  }
+  @media (max-width: 800px) {
+    .contact-page {
+      padding: 0 24px;
+    }
+    .contact-layout {
+      gap: 36px;
+      padding-top: 40px;
+    }
+    h1 {
+      font-size: 52px;
+    }
+    h2 {
+      font-size: 32px;
+    }
+    .names {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .intro-text {
+      font-size: 18px;
+    }
+    .email-link {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 600px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 60px;
+    }
+    h1 {
+      font-size: 50px;
+    }
+    .conversation-art {
+      max-width: 260px;
+      margin-top: 20px;
+    }
+    .contact-workspace {
+      border-top: 1px solid #dedad3;
+      padding-top: 32px;
+    }
+    .names {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .art-caption {
+      font-size: 17px;
+    }
+    .email-link {
+      font-size: 20px;
+    }
+  }
+</style>
+<script>
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>("#contact-form");
+    if (!form || form.dataset.initialized) return;
+    form.dataset.initialized = "true";
+    const interest = new URL(window.location.href).searchParams.get("interest");
+    const topic = [
+      ...form.querySelectorAll<HTMLInputElement>("input[name=topic]"),
+    ].find(input => input.dataset.interest === interest);
+    if (topic) topic.checked = true;
+    const button = form.querySelector<HTMLButtonElement>("#contact-submit")!;
+    const label = button.querySelector("span")!;
+    const status = form.querySelector<HTMLElement>("#form-status")!;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      label.textContent = form.dataset.sending!;
+      status.hidden = true;
+      const values = new FormData(form);
+      const topic = values.get("topic");
+      const data = {
+        firstName: values.get("firstName"),
+        lastName: values.get("lastName"),
+        email: values.get("email"),
+        phone: "",
+        message: (topic ? `[${topic}]\n\n` : "") + values.get("comments"),
+      };
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!res.ok) throw new Error("Send failed");
+        status.textContent = form.dataset.success!;
+        status.dataset.state = "success";
+        form.reset();
+      } catch {
+        status.textContent = form.dataset.error!;
+        status.dataset.state = "error";
+      } finally {
+        status.hidden = false;
+        button.disabled = false;
+        form.removeAttribute("aria-busy");
+        label.textContent = form.dataset.send!;
+      }
+    });
+  }
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

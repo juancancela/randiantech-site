@@ -1,0 +1,493 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import ContactCTA from "./ContactCTA.astro";
+import EditorialDoodle from "./EditorialDoodle.astro";
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+const prefix = es ? "/es" : "";
+const t = es
+  ? {
+      label: "SOMOS RANDIANTECH",
+      title: "Tecnología con criterio. Personas con las que da gusto trabajar.",
+      intro:
+        "Somos un equipo de ingenieros, arquitectos y líderes técnicos. Desarrollamos software, integramos IA y compartimos lo que sabemos para que tu equipo pueda ir más lejos.",
+      storyLabel: "NUESTRA HISTORIA",
+      storyTitle: "De Buenos Aires, para trabajar cerca.",
+      story1:
+        "Randiantech nació en 2016 con una idea sencilla: hacer buen software y construir relaciones de trabajo duraderas. Empezamos acompañando a empresas de Estados Unidos con equipos de ingeniería desde Latinoamérica.",
+      story2:
+        "Hoy sumamos desarrollo de productos con IA y capacitación práctica. Cambian las herramientas; seguimos involucrándonos en el problema, trabajando junto al equipo y haciéndonos cargo de la entrega.",
+      belief: "Cómo nos gusta trabajar.",
+      beliefDesc: "Algunas convicciones que llevamos a cada proyecto.",
+      values: [
+        [
+          "Criterio antes que herramientas.",
+          "Elegimos la tecnología a partir del problema. A veces hace falta un agente; a veces, una solución mucho más simple.",
+        ],
+        [
+          "Lo que sabemos, lo compartimos.",
+          "El código, las decisiones y el conocimiento quedan en tu equipo. La capacitación es parte de construir algo que dure.",
+        ],
+        [
+          "Trabajo que se puede continuar.",
+          "Documentamos, probamos y entregamos de forma incremental. Queremos que la solución sea tan clara como la conversación.",
+        ],
+      ],
+      teamLabel: "LAS PERSONAS",
+      teamTitle: "Un equipo con quien construir.",
+      teamDesc:
+        "Ingeniería, producto y experiencia práctica. Trabajamos en horarios compatibles con nuestros clientes en América, con comunicación directa y sin capas innecesarias.",
+      teamLink: "Conocé al equipo",
+      cofounder: "Cofundador",
+      year: "DESDE 2016",
+      location: "BUENOS AIRES · LATINOAMÉRICA",
+    }
+  : {
+      label: "WE’RE RANDIANTECH",
+      title: "Thoughtful technology. Good people to build with.",
+      intro:
+        "We’re engineers, architects and technical leaders. We build software, integrate AI and share what we know so your team can go further.",
+      storyLabel: "OUR STORY",
+      storyTitle: "From Buenos Aires. Always working close.",
+      story1:
+        "Randiantech started in 2016 with a simple idea: build good software and lasting working relationships. We began by helping US companies grow their engineering teams with talent from Latin America.",
+      story2:
+        "Today, that work includes custom AI products and hands-on training. The tools change; we still get into the problem, work alongside your people and take responsibility for the delivery.",
+      belief: "How we like to work.",
+      beliefDesc: "A few convictions we bring to every project.",
+      values: [
+        [
+          "Judgment before tools.",
+          "We choose technology around the problem. Sometimes that means an agent; sometimes, a much simpler solution.",
+        ],
+        [
+          "Knowledge is for sharing.",
+          "The code, decisions and know-how stay with your team. Teaching is part of building something that lasts.",
+        ],
+        [
+          "Work you can build on.",
+          "We document, test and deliver incrementally. The solution should be as clear as the conversation.",
+        ],
+      ],
+      teamLabel: "THE PEOPLE",
+      teamTitle: "A team to build with.",
+      teamDesc:
+        "Engineering, product thinking and practical experience. We work in time zones that overlap with our clients across the Americas, with direct communication and fewer layers.",
+      teamLink: "Meet the team",
+      cofounder: "Co-founder",
+      year: "SINCE 2016",
+      location: "BUENOS AIRES · LATIN AMERICA",
+    };
+---
+
+<Layout
+  title={`${es ? "Nosotros" : "About us"} | Randiantech`}
+  description={t.intro}
+>
+  <Header activeNav="about" />
+  <main id="main-content" class="about-page">
+    <section class="about-hero">
+      <div>
+        <p class="editorial-kicker">{t.label}</p><h1>{t.title}</h1><p
+          class="hero-description"
+        >
+          {t.intro}
+        </p>
+      </div>
+      <div class="studio-illustration">
+        <img
+          src="/images/editorial/our-team.png"
+          width="1536"
+          height="1024"
+          alt={es
+            ? "Ilustración de tres personas colaborando frente a un pizarrón."
+            : "Illustration of three colleagues collaborating at a sketch board."}
+          fetchpriority="high"
+        /><span class="floating-note note-one" aria-hidden="true"></span><span
+          class="floating-note note-two"
+          aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="story-section">
+      <div class="story-heading">
+        <p class="editorial-kicker">{t.storyLabel}</p><h2>
+          {t.storyTitle}
+        </h2><div class="origin">
+          <span class="origin-star" aria-hidden="true">✳</span><span
+            >{t.year}<br />{t.location}</span>
+        </div>
+      </div>
+      <div class="story-copy"><p>{t.story1}</p><p>{t.story2}</p></div>
+    </section>
+    <section class="values-section">
+      <div class="values-heading">
+        <h2>{t.belief}</h2><p>{t.beliefDesc}</p>
+      </div><div class="values-grid">
+        {
+          t.values.map(([title, desc], i) => (
+            <article>
+              <>
+                <EditorialDoodle
+                  kind={(["compass", "plant", "notes"] as const)[i]}
+                />
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+    <section class="people-section">
+      <div>
+        <p class="editorial-kicker">{t.teamLabel}</p><h2>{t.teamTitle}</h2><p
+          class="people-description"
+        >
+          {t.teamDesc}
+        </p><a href={`${prefix}/team/`} class="people-link"
+          >{t.teamLink} <span aria-hidden="true">↗</span></a>
+      </div><div class="founders">
+        <a
+          href="https://juancancela.work/"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><img
+            class="founder-photo"
+            src="/images/people/juan-cancela.jpg"
+            alt="Juan Carlos Cancela"
+            width="88"
+            height="88"
+            loading="lazy"
+          /><div>
+            <h3>Juan Carlos Cancela</h3><p>CEO &amp; {t.cofounder}</p>
+          </div><span aria-hidden="true">↗</span></a
+        ><a
+          href="https://www.linkedin.com/in/guillermo-ismael-mulvihill-965384b8/"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><img
+            class="founder-photo"
+            src="/images/people/guillermo-mulvihill-v3.png"
+            alt="Guillermo Ismael Mulvihill"
+            width="88"
+            height="88"
+            loading="lazy"
+          /><div>
+            <h3>Guillermo Mulvihill</h3><p>COO &amp; {t.cofounder}</p>
+          </div><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <ContactCTA locale={locale} />
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .about-page {
+    padding: 0 32px;
+  }
+  .about-page section {
+    max-width: 1376px;
+  }
+  .about-hero {
+    padding: 70px 24px 80px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 45px;
+    align-items: center;
+  }
+  .editorial-kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    margin-bottom: 26px;
+    font-weight: 600;
+    color: #6d6974;
+  }
+  h1 {
+    font-size: clamp(48px, 5.3vw, 78px);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .hero-description {
+    font-size: 21px;
+    line-height: 1.65;
+    margin-top: 30px;
+    max-width: 560px;
+    color: #555864;
+  }
+  .studio-illustration {
+    position: relative;
+  }
+  .studio-illustration > img {
+    width: 100%;
+    height: auto;
+  }
+  .floating-note {
+    position: absolute;
+    width: 32px;
+    height: 36px;
+    background: #f6d66b;
+    box-shadow: 1px 2px 0 #20263e;
+    border: 1px solid #20263e;
+    animation: note-float 6s ease-in-out infinite;
+  }
+  .floating-note::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 12px;
+    height: 6px;
+    border-top: 1px solid #20263e;
+    border-bottom: 1px solid #20263e;
+  }
+  .note-one {
+    top: 0;
+    left: 38%;
+    transform: rotate(-12deg);
+  }
+  .note-two {
+    right: 0;
+    bottom: 3%;
+    background: #c6b4e8;
+    animation-delay: -3s;
+  }
+  @keyframes note-float {
+    0%,
+    100% {
+      translate: 0 0;
+      rotate: -8deg;
+    }
+    50% {
+      translate: 0 -8px;
+      rotate: 4deg;
+    }
+  }
+  h2 {
+    font-size: clamp(38px, 4vw, 58px);
+    line-height: 1.08;
+    font-weight: 500;
+  }
+  .story-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    padding: 65px 24px 75px;
+    border-top: 1px solid #dcd7d2;
+  }
+  .story-heading h2 {
+    max-width: 460px;
+  }
+  .story-copy p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #555864;
+  }
+  .story-copy p + p {
+    margin-top: 25px;
+  }
+  .origin {
+    margin-top: 40px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    line-height: 1.9;
+    color: #6d6974;
+  }
+  .origin-star {
+    font-size: 52px;
+    line-height: 1;
+    color: #dd755d;
+    display: block;
+  }
+  .about-page .values-section {
+    padding: 55px 48px 60px;
+    background: #faf0d7;
+    border-radius: 25px;
+  }
+  .values-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .values-heading > p {
+    color: #6d665a;
+    font-size: 16px;
+  }
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px;
+    margin-top: 38px;
+  }
+  .values-grid h3 {
+    font:
+      500 29px/1.14 Georgia,
+      serif;
+    letter-spacing: -0.025em;
+    margin: 22px 0 17px;
+    max-width: 270px;
+  }
+  .values-grid p {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #635e55;
+  }
+  .people-section {
+    padding: 90px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+  .people-description {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #555864;
+    max-width: 520px;
+    margin: 24px 0;
+  }
+  .people-link {
+    font-size: 19px;
+    color: #2430f4;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .founders > a {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid #dcd7d2;
+  }
+  .founders > a:first-child {
+    border-top: 1px solid #dcd7d2;
+  }
+  .founders > a > span:last-child {
+    margin-left: auto;
+    font-size: 25px;
+    color: #2430f4;
+  }
+  .founder-photo {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 14px;
+    filter: grayscale(1);
+  }
+  .placeholder-label {
+    display: block;
+    font-size: 10px;
+    color: #8c8491;
+    margin-top: 5px;
+  }
+  .founders h3 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .founders p {
+    font-size: 13px;
+    color: #78727f;
+    margin-top: 7px;
+  }
+  @media (max-width: 900px) {
+    .about-hero {
+      padding: 40px 0 60px;
+      gap: 20px;
+    }
+    h1 {
+      font-size: 55px;
+    }
+    .hero-description {
+      font-size: 18px;
+    }
+    .story-section,
+    .people-section {
+      gap: 40px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .values-grid {
+      gap: 28px;
+    }
+    .about-page .values-section {
+      padding: 40px 30px;
+    }
+    .values-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .founder-photo {
+      width: 64px;
+      height: 64px;
+    }
+    .founders h3 {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 640px) {
+    .about-page {
+      padding: 0 20px;
+    }
+    .about-hero,
+    .story-section,
+    .people-section {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    h1 {
+      font-size: 50px;
+    }
+    .studio-illustration {
+      max-width: 440px;
+      margin: auto;
+    }
+    .story-section {
+      padding-top: 40px;
+      padding-bottom: 45px;
+    }
+    .origin {
+      margin-top: 25px;
+    }
+    .values-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .values-grid article {
+      border-top: 1px solid #ded2b5;
+      padding-top: 25px;
+    }
+    .values-grid h3 {
+      max-width: none;
+      font-size: 31px;
+      margin-top: 12px;
+    }
+    .values-grid :global(.doodle) {
+      width: 110px;
+      height: 95px;
+    }
+    .people-section {
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+    .founders h3 {
+      font-size: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .floating-note {
+      animation: none;
+    }
+  }
+</style>

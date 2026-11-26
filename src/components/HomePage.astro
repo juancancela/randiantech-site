@@ -1,0 +1,389 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import ContactCTA from "./ContactCTA.astro";
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+const prefix = es ? "/es" : "";
+const copy = es
+  ? {
+      title: "Software con IA, pensado para tu forma de trabajar.",
+      desc: "Desarrollamos software con IA a medida y capacitamos a tus equipos para usarlo en su trabajo diario.",
+      project: "Conversemos sobre tu proyecto",
+      training: "Explorá la capacitación",
+      development: "Desarrollo de software con IA",
+      devDesc:
+        "Agentes a medida, herramientas internas y automatizaciones listas para producción.",
+      devLink: "Explorá el desarrollo",
+      trainTitle: "Capacitación práctica en IA",
+      trainDesc:
+        "Workshops prácticos para equipos de ingeniería y líderes de negocio.",
+    }
+  : {
+      title: "AI software built around the way you work.",
+      desc: "We build custom AI software and train teams to use it in their everyday work.",
+      project: "Discuss a project",
+      training: "Explore training",
+      development: "AI software development",
+      devDesc:
+        "Custom agents, internal tools and automations built for production.",
+      devLink: "Explore development",
+      trainTitle: "Hands-on AI training",
+      trainDesc:
+        "Practical workshops for engineering teams and business leaders.",
+    };
+---
+
+<Layout
+  title="Randiantech — AI software & hands-on training"
+  description={copy.desc}
+>
+  <Header />
+  <main id="main-content" class="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>{copy.title}</h1>
+        <p>{copy.desc}</p>
+        <div class="hero-actions">
+          <a class="project-button" href={`${prefix}/contact/`}
+            >{copy.project}</a
+          >
+          <a class="text-link" href="#training"
+            >{copy.training} <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+      <img
+        class="hero-art"
+        src="/images/home/team-collaboration-transparent.png"
+        alt={es
+          ? "Dos colegas colaborando con una computadora y planificando un proyecto."
+          : "Two colleagues collaborating on a laptop and planning a project."}
+        width="1381"
+        height="1139"
+        fetchpriority="high"
+      />
+    </section>
+    <section
+      class="offerings"
+      aria-label={es ? "Nuestros servicios" : "Our services"}
+    >
+      <article class="offering development" id="development">
+        <h2>{copy.development}</h2><p>{copy.devDesc}</p>
+        <a class="text-link" href={`${prefix}/services/#ai-development`}
+          >{copy.devLink} <span aria-hidden="true">↗</span></a
+        >
+      </article>
+      <article class="offering training" id="training">
+        <h2>{copy.trainTitle}</h2><p>{copy.trainDesc}</p>
+        <a class="text-link" href={`${prefix}/services/#ai-training`}
+          >{copy.training} <span aria-hidden="true">↗</span></a
+        >
+      </article>
+    </section>
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="clients-heading">
+        <span class="clients-rule" aria-hidden="true"></span><h2
+          id="clients-title"
+        >
+          {es ? "Algunas colaboraciones" : "Selected collaborations"}
+        </h2><span class="clients-rule" aria-hidden="true"></span>
+      </div>
+      <div class="client-logos">
+        <img
+          src="/assets/logos/capgemini-mono.svg"
+          alt="Capgemini"
+          width="225"
+          height="73"
+          loading="lazy"
+        />
+        <img
+          src="/assets/logos/inti-mono.svg"
+          alt="INTI"
+          width="225"
+          height="73"
+          loading="lazy"
+        />
+        <img
+          src="/assets/logos/chekku-mono.svg"
+          alt="Chekku"
+          width="225"
+          height="73"
+          loading="lazy"
+        />
+      </div>
+    </section>
+    <ContactCTA locale={locale} />
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .home {
+    padding: 0 32px;
+  }
+  .home .hero,
+  .home .offerings,
+  .home .clients {
+    max-width: 1376px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    gap: 36px;
+    align-items: center;
+    padding-top: 38px;
+    padding-bottom: 62px;
+    min-height: 570px;
+  }
+  .hero-copy {
+    padding-left: 24px;
+  }
+  h1 {
+    font-size: clamp(44px, 4.65vw, 72px);
+    font-weight: 700;
+    line-height: 1.12;
+    max-width: 760px;
+    text-wrap: balance;
+  }
+  .hero-copy > p {
+    font-size: clamp(20px, 2.05vw, 29px);
+    line-height: 1.42;
+    max-width: 660px;
+    margin-top: 36px;
+    letter-spacing: -0.025em;
+  }
+  .hero-art {
+    width: 100%;
+    height: auto;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-top: 46px;
+    flex-wrap: wrap;
+  }
+  .project-button {
+    background: #2430f4;
+    color: white;
+    display: inline-flex;
+    gap: 24px;
+    align-items: center;
+    padding: 17px 27px;
+    font-size: 19px;
+    font-weight: 600;
+    border: 1px solid #2430f4;
+    border-radius: 3px;
+    transition:
+      background 0.2s,
+      transform 0.2s;
+  }
+  .project-button:hover {
+    background: #1822ce;
+    transform: translateY(-2px);
+  }
+  .text-link {
+    color: #2430f4;
+    font-size: 21px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1.5px;
+  }
+  .text-link span {
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform 0.2s;
+  }
+  .text-link:hover span {
+    transform: translate(3px, -3px);
+  }
+  .offerings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding-bottom: 72px;
+  }
+  .offering {
+    padding: 36px 40px;
+    border-radius: 24px;
+    scroll-margin-top: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .development {
+    background: #fcf0cf;
+  }
+  .training {
+    background: #ebe4fc;
+  }
+  .offering h2 {
+    font-size: clamp(32px, 3.15vw, 49px);
+    font-weight: 700;
+    line-height: 1.12;
+  }
+  .offering p {
+    font-size: clamp(19px, 1.8vw, 26px);
+    line-height: 1.4;
+    margin: 24px 0 26px;
+    max-width: 540px;
+    letter-spacing: -0.025em;
+  }
+  .offering a {
+    margin-top: auto;
+  }
+  .clients {
+    margin-top: 0;
+    margin-bottom: 56px;
+    padding-top: 30px;
+    padding-bottom: 32px;
+    text-align: center;
+    border-bottom: 1px solid #e2ddd7;
+  }
+  .clients-heading {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .clients-heading h2 {
+    font:
+      500 11px/1.4 Inter,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #78737d;
+  }
+  .clients-rule {
+    height: 1px;
+    background: #e2ddd7;
+    flex: 1;
+  }
+  .eyebrow {
+    font-size: 14px;
+    color: #60616a;
+  }
+  .client-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(40px, 8vw, 130px);
+    margin-top: 0;
+  }
+  .client-logos img {
+    object-fit: contain;
+    max-width: 24%;
+    height: 62px;
+  }
+  @media (min-width: 1600px) {
+    .hero {
+      padding-top: 65px;
+      padding-bottom: 85px;
+    }
+  }
+  @media (max-width: 900px) {
+    .home {
+      padding: 0 24px;
+    }
+    .hero {
+      gap: 16px;
+      min-height: auto;
+      padding-top: 45px;
+      padding-bottom: 50px;
+    }
+    .hero-copy {
+      padding-left: 0;
+    }
+    h1 {
+      font-size: 46px;
+    }
+    .hero-copy > p {
+      font-size: 21px;
+      margin-top: 24px;
+    }
+    .hero-actions {
+      margin-top: 28px;
+      gap: 20px;
+    }
+    .project-button,
+    .text-link {
+      font-size: 17px;
+    }
+    .offering {
+      padding: 28px;
+    }
+    .approach-intro {
+      gap: 30px;
+    }
+  }
+  @media (max-width: 640px) {
+    .home {
+      padding: 0 20px;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      padding-top: 30px;
+      gap: 30px;
+    }
+    h1 {
+      font-size: 45px;
+    }
+    .hero-art {
+      max-width: 430px;
+      justify-self: center;
+    }
+    .hero-actions {
+      gap: 24px;
+    }
+    .offerings {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding-bottom: 44px;
+    }
+    .offering {
+      border-radius: 18px;
+    }
+    .offering h2 {
+      font-size: 35px;
+    }
+    .offering p {
+      font-size: 21px;
+    }
+    .approach-intro,
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .steps {
+      margin-top: 36px;
+    }
+    .approach {
+      padding: 44px 0;
+    }
+    .home .contact-band {
+      padding: 28px;
+      display: block;
+      margin-bottom: 44px;
+    }
+    .contact-band a {
+      margin-top: 24px;
+    }
+    .client-logos {
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+    .client-logos img {
+      max-width: 43%;
+      height: 52px;
+      width: 150px;
+    }
+  }
+</style>

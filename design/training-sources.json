@@ -1,0 +1,13 @@
+{
+  "reviewed_at": "2026-11-26",
+  "scope": "Enterprise AI Training curriculum refresh. Practical capabilities available or documented by H2 2026; foundational topics are not represented as having originated in H2.",
+  "sources": [
+    {"title": "The 2026-07-28 Specification", "publisher": "Model Context Protocol maintainers", "published": "2026-07-28", "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/", "supports": ["Connected tools and MCP", "Authorization and capability discovery", "Agent interoperability"]},
+    {"title": "DevDay 2026 Recap", "publisher": "OpenAI", "published": "2026-09-29", "url": "https://openai.com/index/devday-2026-recap/", "supports": ["Computer use", "Multi-agent capabilities", "Context compaction", "Cloud coding and automatic review"]},
+    {"title": "The components of agent memory", "publisher": "Anthropic", "published": "2026-11-06", "url": "https://www.anthropic.com/research/components-of-agent-memory", "supports": ["Persistent memory", "Memory consolidation", "Retention and correction of useful experience"]},
+    {"title": "Building strong safety evaluations", "publisher": "Anthropic", "published": "2026-11-13", "url": "https://www.anthropic.com/research/building-strong-safety-evaluations", "supports": ["Evaluation design", "Testing reliability and failure modes"]},
+    {"title": "Harness design for long-running apps", "publisher": "Anthropic", "published": "2026-03-24", "url": "https://www.anthropic.com/research/harness-design-long-running-apps", "supports": ["Agent harness design", "Long-running software development workflows"], "note": "Foundational reference from H1, not presented as a H2 launch."},
+    {"title": "Equipping agents for the real world with Agent Skills", "publisher": "Anthropic", "published": "2025-10-16", "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills", "supports": ["Reusable skill packages and progressive loading"], "note": "Foundational reference; reuse remains relevant in H2 2026."}
+  ],
+  "editorial_notes": ["Learning objectives and business outcomes are proposed curriculum, not vendor performance guarantees.", "Do not imply every foundational technique was released in the second half of 2026.", "No vendor benchmark percentages or unverified productivity claims were added."]
+}

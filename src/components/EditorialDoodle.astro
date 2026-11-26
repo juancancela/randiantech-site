@@ -1,0 +1,19 @@
+---
+interface Props { kind: 'compass' | 'plant' | 'notes' }
+const { kind } = Astro.props;
+---
+<svg viewBox="0 0 180 150" class:list={['doodle',kind]} fill="none" aria-hidden="true">
+ {kind === 'compass' && <><path d="M88 19c36-2 61 19 62 53 1 34-22 60-57 61-34 1-62-19-63-55-1-34 23-57 58-59Z" fill="#fcf0cf" stroke="#232b48" stroke-width="2"/><path d="M88 29v8m0 78v8M40 76h8m79 0h10" stroke="#232b48" stroke-width="2"/><g class="needle"><path d="m111 48-12 38-36 20 13-39Z" fill="#2430f4" stroke="#232b48" stroke-width="2"/><path d="m76 67 23 19-36 20Z" fill="#ff947d" stroke="#232b48" stroke-width="2"/></g><path d="m150 25 10-9m-2 25 13-3" stroke="#232b48" stroke-width="2"/></>}
+ {kind === 'plant' && <><path d="m62 106 8 33h50l8-33Z" fill="#bcb0e4" stroke="#232b48" stroke-width="2"/><g class="sprout"><path d="M94 105c4-35 0-60-6-78" stroke="#232b48" stroke-width="2"/><path d="M94 82C62 90 43 73 40 50c29-2 49 9 54 32Z" fill="#ff947d" stroke="#232b48" stroke-width="2"/><path d="M95 66c-3-31 17-49 43-50-1 28-18 45-43 50Z" fill="#fcdf74" stroke="#232b48" stroke-width="2"/><path d="m54 61 38 21m9-24 25-28" stroke="#232b48" stroke-width="1.5"/></g><path d="M48 140h94M42 24l8 9m-23 7 12 1" stroke="#232b48" stroke-width="2"/></>}
+ {kind === 'notes' && <><path d="m35 44 86-12 14 95-86 12Z" fill="#fcdf74" stroke="#232b48" stroke-width="2"/><g class="paper"><path d="m57 13 84 9-9 99-84-9Z" fill="#fcf9f5" stroke="#232b48" stroke-width="2"/><path d="m69 42 51 6m-53 10 46 5m-48 11 52 5" stroke="#232b48" stroke-width="2"/><path d="m69 92 9 8 19-18" stroke="#2430f4" stroke-width="3"/></g><path d="m148 60 12-5m-13 17 14 2" stroke="#232b48" stroke-width="2"/></>}
+</svg>
+<style>
+.doodle {width:140px;height:120px;fill:none;overflow:visible;}
+.needle {transform-origin:90px 77px;animation:needle-turn 7s ease-in-out infinite;}
+.sprout {transform-origin:94px 106px;animation:sprout-sway 6s ease-in-out infinite;}
+.paper {animation:paper-bob 6s ease-in-out infinite;}
+@keyframes needle-turn {0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+@keyframes sprout-sway {0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes paper-bob {0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.needle,.sprout,.paper{animation:none;}}
+</style>

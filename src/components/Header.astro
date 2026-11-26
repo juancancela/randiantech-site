@@ -1,5 +1,5 @@
 ---
-import { LOGO_IMAGE, SITE } from "@config";
+import Brand from "./Brand.astro";
 import LanguageSwitcher from "./LanguageSwitcher.astro";
 import { getLocaleFromUrl } from "../i18n/utils";
 import translations from "../i18n/translations";
@@ -18,23 +18,8 @@ const prefix = locale === "es" ? "/es" : "";
   <a id="skip-to-content" href="#main-content">Skip to content</a>
   <div class="header-container">
     <div class="header-inner">
-      <a href={`${prefix}/`} class="logo whitespace-nowrap">
-        {
-          LOGO_IMAGE.enable ? (
-            <img
-              src={`/assets/${LOGO_IMAGE.svg ? "logo.svg" : "logo.png"}`}
-              alt={SITE.title}
-              width={LOGO_IMAGE.width}
-              height={LOGO_IMAGE.height}
-            />
-          ) : (
-            <span class="logo-wordmark" aria-label={SITE.title}>
-              <span class="logo-r">Randian</span><span class="logo-t">tech</span>
-            </span>
-          )
-        }
-      </a>
-      <nav id="nav-menu">
+      <Brand href={`${prefix}/`} />
+      <nav id="nav-menu" aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}>
         <button
           class="hamburger-menu focus-outline"
           aria-label="Open Menu"
@@ -60,45 +45,26 @@ const prefix = locale === "es" ? "/es" : "";
             <line x1="6" y1="6" x2="18" y2="18" class="close"></line>
           </svg>
         </button>
-        <ul id="menu-items" class="display-none sm:flex">
+        <ul id="menu-items" class="display-none">
           <li>
-            <a href={`${prefix}/services/`} class={activeNav === "services" ? "active" : ""}>{t.services}</a>
+            <a href={`${prefix}/services/`} class={activeNav === "services" ? "active" : ""} aria-current={activeNav === "services" ? "page" : undefined}>{t.services}</a>
           </li>
           <li>
-            <a href={`${prefix}/about/`} class={activeNav === "about" ? "active" : ""}>{t.about}</a>
+            <a href={`${prefix}/about/`} class={activeNav === "about" ? "active" : ""} aria-current={activeNav === "about" ? "page" : undefined}>{t.about}</a>
           </li>
           <li>
-            <a href={`${prefix}/team/`} class={activeNav === "team" ? "active" : ""}>{t.team}</a>
+            <a href={`${prefix}/team/`} class={activeNav === "team" ? "active" : ""} aria-current={activeNav === "team" ? "page" : undefined}>{t.team}</a>
           </li>
           <li>
-            <a href={`${prefix}/careers/`} class={activeNav === "careers" ? "active" : ""}>{t.careers}</a>
+            <a href={`${prefix}/careers/`} class={activeNav === "careers" ? "active" : ""} aria-current={activeNav === "careers" ? "page" : undefined}>{t.careers}</a>
           </li>
           <li>
-            <a href={`${prefix}/contact/`} class={activeNav === "contact" ? "active" : ""}>{t.contact}</a>
+            <a href={`${prefix}/contact/`} class={activeNav === "contact" ? "active" : ""} aria-current={activeNav === "contact" ? "page" : undefined}>{t.contact}</a>
           </li>
           <li class="nav-icon-item">
             <LanguageSwitcher />
           </li>
-          <li class="nav-icon-item">
-            {
-              SITE.lightAndDarkMode && (
-                <button
-                  id="theme-btn"
-                  class="focus-outline"
-                  title="Toggles light & dark"
-                  aria-label="auto"
-                  aria-live="polite"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" id="moon-svg" viewBox="0 0 24 24" class="theme-icon">
-                    <path d="M20.742 13.045a8.088 8.088 0 0 1-2.077.271c-2.135 0-4.14-.83-5.646-2.336a8.025 8.025 0 0 1-2.064-7.723A1 1 0 0 0 9.73 2.034a10.014 10.014 0 0 0-4.489 2.582c-3.898 3.898-3.898 10.243 0 14.143a9.937 9.937 0 0 0 7.072 2.93 9.93 9.93 0 0 0 7.07-2.929 10.007 10.007 0 0 0 2.583-4.491 1.001 1.001 0 0 0-1.224-1.224Zm-2.772 4.301a7.947 7.947 0 0 1-5.656 2.343 7.953 7.953 0 0 1-5.658-2.344c-3.118-3.119-3.118-8.195 0-11.314a7.923 7.923 0 0 1 2.06-1.483 10.027 10.027 0 0 0 2.89 7.848 9.972 9.972 0 0 0 7.848 2.891 8.036 8.036 0 0 1-1.484 2.059Z" />
-                  </svg>
-                  <svg xmlns="http://www.w3.org/2000/svg" id="sun-svg" viewBox="0 0 24 24" class="theme-icon">
-                    <path d="M6.993 12c0 2.761 2.246 5.007 5.007 5.007s5.007-2.246 5.007-5.007S14.761 6.993 12 6.993 6.993 9.239 6.993 12zM12 8.993c1.658 0 3.007 1.349 3.007 3.007S13.658 15.007 12 15.007 8.993 13.658 8.993 12 10.342 8.993 12 8.993zM10.998 19h2v3h-2zm0-17h2v3h-2zm-9 9h3v2h-3zm17 0h3v2h-3zM4.219 18.363l2.12-2.122 1.415 1.414-2.12 2.122zM16.24 6.344l2.122-2.122 1.414 1.414-2.122 2.122zM6.342 7.759 4.22 5.637l1.415-1.414 2.12 2.122zm13.434 10.605-1.414 1.414-2.122-2.122 1.414-1.414z" />
-                  </svg>
-                </button>
-              )
-            }
-          </li>
+
         </ul>
       </nav>
     </div>
@@ -106,73 +72,32 @@ const prefix = locale === "es" ? "/es" : "";
 </header>
 
 <style>
-  #skip-to-content {
-    @apply absolute -top-full left-16 z-50 bg-skin-accent px-3 py-2 text-white transition-all focus:top-4;
-  }
-  .header-container {
-    @apply w-full border-b border-skin-line bg-skin-fill/80 backdrop-blur-lg;
-  }
-  .header-inner {
-    @apply mx-auto flex max-w-5xl items-center justify-between px-6 py-4;
-  }
-  .logo {
-    @apply text-xl font-bold tracking-tight no-underline sm:text-2xl;
-  }
-  .logo-r {
-    color: rgb(var(--color-text-base));
-    font-weight: 700;
-  }
-  .logo-t {
-    color: rgb(var(--color-accent));
-    font-weight: 800;
-  }
-  .hamburger-menu {
-    @apply p-2 sm:hidden;
-  }
-  .hamburger-menu svg {
-    @apply h-6 w-6 scale-125 fill-skin-base;
-  }
-  nav {
-    @apply flex flex-col items-center sm:flex-row sm:gap-1;
-  }
-  nav ul {
-    @apply mt-4 flex w-full flex-col gap-1 sm:mt-0 sm:w-auto sm:flex-row sm:items-center sm:gap-1;
-  }
-  nav ul li {
-    @apply flex items-center justify-center;
-  }
-  nav ul li a {
-    @apply rounded-lg px-3 py-2 text-sm font-medium text-skin-base/70 transition-colors hover:bg-skin-card-muted hover:text-skin-base sm:px-3 sm:py-1.5;
-  }
-  nav .active {
-    @apply bg-skin-card-muted text-skin-accent;
-  }
-  nav button {
-    @apply p-1;
-  }
-  nav button svg {
-    @apply h-5 w-5 fill-skin-base hover:fill-skin-accent;
-  }
-  #theme-btn {
-    @apply flex items-center justify-center rounded-lg p-2 transition-colors hover:bg-skin-card-muted;
-  }
-  .theme-icon {
-    @apply !h-[18px] !w-[18px] fill-skin-base transition-transform hover:rotate-12;
-  }
-  .menu-icon line {
-    @apply transition-opacity duration-75 ease-in-out;
-  }
-  .menu-icon .close {
-    opacity: 0;
-  }
-  .menu-icon.is-active .line {
-    @apply opacity-0;
-  }
-  .menu-icon.is-active .close {
-    @apply opacity-100;
-  }
-  .nav-icon-item {
-    @apply flex;
+  #skip-to-content { position:absolute;top:-100px;left:24px;background:#2430f4;color:white;padding:8px 14px;z-index:100; }
+  #skip-to-content:focus {top:8px;}
+  .header-container {width:100%;background:rgb(252 249 245 / 96%);backdrop-filter:blur(12px);}
+  .header-inner {display:flex;align-items:center;justify-content:space-between;max-width:1376px;margin:0 auto;padding:24px;gap:32px;}
+  nav {display:flex;align-items:center;}
+  nav ul {display:flex;align-items:center;gap:30px;padding:0;margin:0;list-style:none;}
+  nav ul li {display:flex;align-items:center;}
+  nav ul li a {font-family:'Inter',sans-serif;font-size:16px;font-weight:500;line-height:1.2;color:#1c1c1b;letter-spacing:normal;text-decoration:none;border:0;border-radius:0;background:none;padding:13px 0;transition:opacity .2s;}
+  nav ul li a:hover {opacity:.65;}
+  nav ul li a.active {font-weight:700;color:#1c1c1b;background:none;}
+  .nav-icon-item {margin-left:4px;}
+  .hamburger-menu {display:none;background:none;border:0;padding:10px 0 10px 10px;cursor:pointer;}
+  .menu-icon {width:26px;height:26px;fill:none;stroke:#1c1c1b;}
+  .menu-icon line {transition:opacity .15s;}
+  .menu-icon .close {opacity:0;}
+  .menu-icon.is-active .line {opacity:0;}
+  .menu-icon.is-active .close {opacity:1;}
+  @media(max-width:1600px) {nav ul li a {font-size:14px;}}
+  @media(min-width:841px) {#menu-items {display:flex;}}
+  @media(max-width:840px) {
+    .header-inner {padding:20px 24px;}
+    .hamburger-menu {display:block;}
+    nav ul {position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:16px 24px 26px;background:#fcf9f5;box-shadow:0 12px 16px #0e131f08;}
+    nav ul.display-none {display:none;}
+    nav ul li a {font-size:20px;width:100%;padding:13px 0;}
+    .nav-icon-item {margin:10px 0 0;}
   }
 </style>
 

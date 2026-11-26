@@ -1,0 +1,90 @@
+---
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+---
+
+<section class="project-invitation" aria-labelledby="invitation-title">
+  <div class="invitation-copy">
+    <p class="kicker">{es ? "EL PRÓXIMO PASO" : "THE NEXT STEP"}</p>
+    <h2 id="invitation-title">
+      {es ? "¿Qué podemos construir juntos?" : "What can we build together?"}
+    </h2>
+    <p class="invitation-description">
+      {
+        es
+          ? "Una idea, un desafío, algo que podría funcionar mejor. Empecemos por ahí."
+          : "An idea, a challenge, something that could work better. Let’s start there."
+      }
+    </p>
+    <a href={es ? "/es/contact/" : "/contact/"} class="editorial-button"
+      >{es ? "Conversemos" : "Let’s talk"} <span aria-hidden="true">↗</span></a
+    >
+  </div>
+  <div class="invitation-art">
+    <img
+      src="/images/editorial/build-together-tech.webp"
+      alt=""
+      width="1400"
+      height="717"
+      loading="lazy"
+    />
+  </div>
+</section>
+<style>
+  .project-invitation {
+    width: 100%;
+    max-width: 1376px;
+    margin: 0 auto 80px;
+    padding: 64px 64px 54px;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: 32px;
+    background: #eae3fa;
+    border-radius: 26px;
+    overflow: hidden;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #444066;
+  }
+  h2 {
+    font-size: clamp(44px, 5.2vw, 76px);
+    line-height: 1.02;
+    max-width: 620px;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .invitation-description {
+    font-size: 20px;
+    line-height: 1.55;
+    max-width: 420px;
+    margin: 26px 0 32px;
+    color: #4e4c60;
+  }
+  .invitation-art img {
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 700px) {
+    .project-invitation {
+      padding: 36px 26px 14px;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+    h2 {
+      font-size: 48px;
+    }
+    .invitation-art {
+      max-width: 380px;
+      justify-self: center;
+    }
+  }
+</style>

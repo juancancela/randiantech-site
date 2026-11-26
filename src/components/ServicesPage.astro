@@ -1,0 +1,581 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { services } from "../data/services";
+interface Props {
+  locale?: "en" | "es";
+}
+const { locale = "en" } = Astro.props;
+const es = locale === "es";
+const prefix = es ? "/es" : "";
+const sections = services[locale];
+---
+
+<Layout
+  title={`${es ? "Servicios" : "Services"} | Randiantech`}
+  description={es
+    ? "Capacitación en IA, talento especializado y desarrollo de productos para transformar la forma en que trabajás."
+    : "AI training, embedded engineering talent and custom product development built around the way you work."}
+>
+  <Header activeNav="services" /><main id="main-content" class="services-page">
+    <section class="services-hero">
+      <div>
+        <p class="eyebrow">{es ? "LO QUE HACEMOS" : "WHAT WE DO"}</p><h1>
+          {
+            es
+              ? "IA que hace avanzar tu trabajo."
+              : "AI that moves your work forward."
+          }
+        </h1><p class="hero-description">
+          {
+            es
+              ? "Mejores herramientas. Equipos preparados. Productos que funcionan. Encontrá el punto de partida que tu empresa necesita."
+              : "Better tools. Capable teams. Products that work. Find the starting point your business needs."
+          }
+        </p>
+      </div><div class="hero-desk" aria-hidden="true">
+        <img
+          class="main-art"
+          src="/images/services/software.webp"
+          alt=""
+          width="640"
+          height="640"
+          fetchpriority="high"
+        /><img
+          class="side-art"
+          src="/images/services/strategy.webp"
+          alt=""
+          width="640"
+          height="640"
+        />
+      </div>
+    </section>
+    <nav
+      class="service-index"
+      aria-label={es ? "Explorar servicios" : "Explore services"}
+    >
+      {
+        sections.map(section => (
+          <a href={`#${section.id}`}>
+            <span>{section.number}</span>
+            {section.title}
+            <span aria-hidden="true">↓</span>
+          </a>
+        ))
+      }
+    </nav>
+    {
+      sections.map(section => (
+        <section class:list={["service-section", section.tone]} id={section.id}>
+          <>
+            <div class="service-heading">
+              <>
+                <div>
+                  <>
+                    <p class="eyebrow">
+                      <span>{section.number}</span> {section.title}
+                    </p>
+                    <h2>{section.intro}</h2>
+                  </>
+                </div>
+                <p>{section.description}</p>
+              </>
+            </div>
+            <div class="service-grid">
+              {section.items.map(item => (
+                <article class="service-item">
+                  <div class="item-illustration">
+                    <img
+                      src={`/images/services/${item.art}.webp`}
+                      alt=""
+                      width="640"
+                      height="640"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="item-copy">
+                    <h3>{item.title}</h3>
+                    <p class="item-headline">{item.headline}</p>
+                    <p class="item-description">{item.description}</p>
+                    {item.curriculum && (
+                      <ul
+                        class="curriculum"
+                        aria-label={
+                          es ? "Temas del programa" : "Program topics"
+                        }
+                      >
+                        {item.curriculum.map(topic => (
+                          <li>
+                            <strong>{topic.title}</strong>
+                            <span>{topic.description}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <p class="item-takeaway">{item.takeaway}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <a
+              class="section-next"
+              href={`${prefix}/contact/?interest=${section.interest}`}
+            >
+              {es ? "Conversemos sobre" : "Let’s talk about"} {section.title}{" "}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </>
+        </section>
+      ))
+    }
+    <section class="find-fit">
+      <div class="fit-copy">
+        <p class="eyebrow">
+          {es ? "EMPECEMOS POR LO QUE IMPORTA" : "START WITH WHAT MATTERS"}
+        </p><h2>
+          {
+            es
+              ? "Encontremos el punto de partida."
+              : "Let’s find the right starting point."
+          }
+        </h2><p>
+          {
+            es
+              ? "No necesitás llegar con un brief perfecto. Contanos qué querés mejorar y trabajemos en el siguiente paso."
+              : "You don’t need a perfect brief. Tell us what you want to improve, and we’ll work through the next step together."
+          }
+        </p><div class="fit-paths">
+          {
+            (es
+              ? [
+                  ["Construir un producto", "development"],
+                  ["Preparar a mi equipo", "training"],
+                  ["Sumar talento", "talent"],
+                ]
+              : [
+                  ["Build a product", "development"],
+                  ["Enable my team", "training"],
+                  ["Grow my team", "talent"],
+                ]
+            ).map(([label, interest]) => (
+              <a href={`${prefix}/contact/?interest=${interest}`}>
+                {label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ))
+          }
+        </div>
+      </div><img
+        src="/images/editorial/build-together-tech.webp"
+        alt=""
+        width="1400"
+        height="717"
+        loading="lazy"
+      />
+    </section>
+  </main><Footer />
+</Layout>
+<style>
+  .services-page {
+    padding: 0 32px;
+  }
+  .services-page section {
+    max-width: 1376px;
+  }
+  .services-hero {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+    gap: 70px;
+    padding: 65px 24px 55px;
+  }
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    font-weight: 500;
+    color: #78717e;
+  }
+  h1 {
+    font-size: clamp(48px, 5.3vw, 78px);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+    margin-top: 25px;
+  }
+  .hero-description {
+    font-size: 21px;
+    line-height: 1.65;
+    color: #625c6b;
+    max-width: 540px;
+    margin-top: 28px;
+  }
+  .hero-desk {
+    position: relative;
+    min-height: 360px;
+  }
+  .main-art {
+    width: 79%;
+    height: auto;
+    object-fit: contain;
+    margin-left: auto;
+  }
+  .side-art {
+    position: absolute;
+    width: 45%;
+    height: auto;
+    bottom: 0;
+    left: -5%;
+    transform: rotate(-9deg);
+  }
+  .service-index {
+    max-width: 1328px;
+    margin: 0 auto 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #ded8d2;
+    border-bottom: 1px solid #ded8d2;
+  }
+  .service-index a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 25px 20px 25px 0;
+    font-size: 15px;
+  }
+  .service-index a > span:first-child {
+    font-size: 11px;
+    color: #9b8fa6;
+  }
+  .service-index a > span:last-child {
+    margin-left: auto;
+    color: #2430f4;
+    font-size: 20px;
+  }
+  .service-index a + a {
+    padding-left: 25px;
+    border-left: 1px solid #ded8d2;
+  }
+  .service-index a:hover {
+    color: #2430f4;
+  }
+  .service-section {
+    scroll-margin-top: 115px;
+    padding: 0 24px 72px;
+  }
+  .service-heading {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: end;
+    margin-bottom: 32px;
+  }
+  .service-heading .eyebrow {
+    margin-bottom: 22px;
+  }
+  .service-heading .eyebrow span {
+    margin-right: 16px;
+  }
+  h2 {
+    font-size: clamp(38px, 3.8vw, 56px);
+    line-height: 1.08;
+    font-weight: 500;
+    max-width: 650px;
+  }
+  .service-heading > p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #6c6374;
+    max-width: 440px;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 40px;
+  }
+  .service-item {
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 22px;
+    padding: 35px 0 32px;
+    border-top: 1px solid #ded8d2;
+  }
+  .item-illustration {
+    align-self: start;
+    background: #faf0d7;
+    border-radius: 45% 48% 44% 40%;
+    padding: 7px;
+  }
+  .lavender .item-illustration {
+    background: #eae3fa;
+  }
+  .peach .item-illustration {
+    background: #f8e4da;
+  }
+  .item-illustration img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .item-copy h3 {
+    font:
+      500 30px/1.1 Georgia,
+      serif;
+    letter-spacing: -0.035em;
+  }
+  .item-headline {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    margin: 17px 0 11px;
+  }
+  .item-description {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #706676;
+  }
+  .curriculum {
+    margin: 20px 0 0;
+    display: grid;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+  }
+  .curriculum li {
+    padding-left: 14px;
+    border-left: 2px solid #d6c794;
+  }
+  .curriculum strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: #45404a;
+  }
+  .curriculum span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #7b707f;
+    margin-top: 4px;
+  }
+  .item-takeaway {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #8a7e94;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #e6dfdc;
+  }
+  .section-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+    color: #2430f4;
+    margin-top: 15px;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .section-next:hover {
+    color: #101aab;
+  }
+  .service-section + .service-section {
+    padding-top: 38px;
+    border-top: 1px solid #ded8d2;
+  }
+  .services-page .find-fit {
+    background: #eae3fa;
+    padding: 60px;
+    border-radius: 25px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 80px;
+  }
+  .find-fit h2 {
+    font-size: clamp(42px, 4.7vw, 68px);
+    margin: 23px 0;
+  }
+  .fit-copy > p:not(.eyebrow) {
+    font-size: 19px;
+    line-height: 1.65;
+    color: #6a6174;
+    max-width: 510px;
+  }
+  .find-fit > img {
+    width: 100%;
+    height: auto;
+  }
+  .fit-paths {
+    margin-top: 30px;
+    max-width: 480px;
+  }
+  .fit-paths a {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid #cbc0dc;
+    padding: 17px 0;
+    font-size: 17px;
+    color: #2430f4;
+  }
+  .fit-paths a:last-child {
+    border-bottom: 1px solid #cbc0dc;
+  }
+  .fit-paths a:hover {
+    color: #101aab;
+  }
+  @media (max-width: 1100px) {
+    .service-item {
+      grid-template-columns: 115px 1fr;
+      gap: 18px;
+    }
+    .item-copy h3 {
+      font-size: 27px;
+    }
+    .service-grid {
+      column-gap: 28px;
+    }
+    .service-heading {
+      gap: 40px;
+    }
+    .services-hero {
+      gap: 30px;
+    }
+  }
+  @media (max-width: 800px) {
+    .services-hero {
+      padding: 40px 0;
+    }
+    .hero-desk {
+      min-height: 260px;
+    }
+    h1 {
+      font-size: 55px;
+    }
+    .hero-description {
+      font-size: 18px;
+    }
+    .service-section {
+      padding-left: 0;
+      padding-right: 0;
+    }
+    .service-item {
+      grid-template-columns: 1fr;
+    }
+    .item-illustration {
+      width: 145px;
+    }
+    .service-index {
+      margin-bottom: 45px;
+    }
+    .service-index a {
+      font-size: 13px;
+      gap: 10px;
+    }
+    .service-index a + a {
+      padding-left: 15px;
+    }
+    .service-heading > p {
+      font-size: 16px;
+    }
+    .services-page .find-fit {
+      padding: 38px;
+      gap: 30px;
+    }
+    .fit-copy > p:not(.eyebrow) {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 600px) {
+    .services-page {
+      padding: 0 20px;
+    }
+    .services-hero {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    h1 {
+      font-size: 50px;
+    }
+    .hero-desk {
+      min-height: 0;
+      max-width: 380px;
+      margin: auto;
+    }
+    .main-art {
+      width: 75%;
+    }
+    .side-art {
+      width: 42%;
+      left: 0;
+    }
+    .service-index {
+      grid-template-columns: 1fr;
+    }
+    .service-index a,
+    .service-index a + a {
+      padding: 18px 0;
+      border-left: 0;
+      font-size: 15px;
+    }
+    .service-index a + a {
+      border-top: 1px solid #e5dfda;
+    }
+    .service-heading {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .service-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .service-item {
+      grid-template-columns: 100px 1fr;
+      gap: 18px;
+      padding: 28px 0;
+    }
+    .item-illustration {
+      width: 100%;
+    }
+    .item-copy h3 {
+      font-size: 28px;
+    }
+    .item-headline {
+      font-size: 14px;
+    }
+    .item-description {
+      font-size: 14px;
+    }
+    .service-section {
+      padding-bottom: 44px;
+    }
+    .service-section + .service-section {
+      padding-top: 38px;
+    }
+    .services-page .find-fit {
+      padding: 30px;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+    .find-fit h2 {
+      font-size: 46px;
+    }
+    .find-fit > img {
+      max-width: 350px;
+      justify-self: center;
+    }
+  }
+  @media (max-width: 380px) {
+    .service-item {
+      grid-template-columns: 1fr;
+    }
+    .item-illustration {
+      width: 125px;
+    }
+  }
+</style>

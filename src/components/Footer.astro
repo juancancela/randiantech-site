@@ -1,4 +1,5 @@
 ---
+import Brand from "./Brand.astro";
 import Socials from "./Socials.astro";
 import { getLocaleFromUrl } from "../i18n/utils";
 import translations from "../i18n/translations";
@@ -20,9 +21,7 @@ const { noMarginTop = false } = Astro.props;
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a href={`${prefix}/`} class="logo-link">
-          <span class="logo-r">Randian</span><span class="logo-t">tech</span>
-        </a>
+        <Brand href={`${prefix}/`} inverse />
         <p class="footer-desc">{t.desc}</p>
       </div>
       <div class="footer-links-grid">
@@ -55,10 +54,11 @@ const { noMarginTop = false } = Astro.props;
 
 <style>
   footer {
-    @apply w-full border-t border-skin-line;
+    @apply w-full;
+    max-width:none; padding:0; background:#171d36;color:#fcf9f5;
   }
   .footer-inner {
-    @apply mx-auto max-w-5xl px-6 py-12;
+    @apply mx-auto max-w-[1376px] px-6 py-16;
   }
   .footer-top {
     @apply flex flex-col gap-10 sm:flex-row sm:justify-between;
@@ -72,7 +72,7 @@ const { noMarginTop = false } = Astro.props;
   .logo-r { color: rgb(var(--color-text-base)); font-weight: 700; }
   .logo-t { color: rgb(var(--color-accent)); font-weight: 800; }
   .footer-desc {
-    @apply mt-3 text-sm text-skin-base/60;
+    @apply mt-3 text-sm text-white/65;
   }
   .footer-links-grid {
     @apply grid grid-cols-3 gap-8;
@@ -81,15 +81,16 @@ const { noMarginTop = false } = Astro.props;
     @apply flex flex-col gap-2;
   }
   .footer-col-title {
-    @apply mb-1 text-xs font-semibold uppercase tracking-wider text-skin-base/40;
+    @apply mb-1 text-xs font-semibold uppercase tracking-wider text-white/45;
   }
   .footer-links-grid a {
-    @apply text-sm text-skin-base/70 no-underline transition-colors hover:text-skin-accent;
+    @apply text-sm text-white/75 no-underline transition-colors hover:text-white;
   }
   .footer-bottom {
-    @apply mt-10 flex flex-col-reverse items-center justify-between gap-4 border-t border-skin-line pt-6 sm:flex-row;
+    @apply mt-10 flex flex-col-reverse items-center justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row;
   }
   .copyright {
-    @apply text-xs text-skin-base/40;
+    @apply text-xs text-white/45;
   }
+  footer :global(svg.icon-tabler) { stroke: #fcf9f5; }
 </style>

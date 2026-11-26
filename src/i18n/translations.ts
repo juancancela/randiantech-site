@@ -8,7 +8,7 @@ const translations = {
       contact: "Contact",
     },
     footer: {
-      desc: "AI consulting, enterprise training, and staff augmentation.",
+      desc: "Turn AI into your competitive edge.",
       company: "Company",
       resources: "Resources",
       legal: "Legal",
@@ -137,7 +137,7 @@ const translations = {
       contact: "Contacto",
     },
     footer: {
-      desc: "Consultoría IA, capacitación empresarial y staff augmentation.",
+      desc: "Convertí la IA en tu ventaja competitiva.",
       company: "Empresa",
       resources: "Recursos",
       legal: "Legal",

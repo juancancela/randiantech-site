@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#09090b"/>
-  <text x="50%" y="52%" text-anchor="middle" dominant-baseline="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#60a5fa">Rt</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#171d36"/><g transform="translate(10 9) scale(.045)"><g transform="translate(-115 -28)" stroke="#ffffff" stroke-width="23" stroke-linejoin="miter"><path d="M126 39H546V160C681 64 767 39 892 39H1077V479H879C705 479 565 578 565 704V1018H258L126 884Z"/><path d="M178 90H496V248C679 111 764 90 894 90H1026V431H879C679 431 514 554 514 704V970H278L178 867Z"/><path d="M230 141H446V339C662 178 761 141 889 141H975V382H878C650 382 462 528 462 704V920H296L230 851Z"/><path d="M282 193H404V433C652 237 757 193 888 193H924V333H876C624 333 411 503 411 704V871H314L282 840Z"/></g></g></svg>

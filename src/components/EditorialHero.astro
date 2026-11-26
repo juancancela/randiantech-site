@@ -1,0 +1,188 @@
+---
+import EditorialDoodle from "./EditorialDoodle.astro";
+interface Props {
+  kicker: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  anchor?: string;
+  anchorLabel?: string;
+  variant?: "team" | "careers";
+}
+const {
+  kicker,
+  title,
+  description,
+  image,
+  alt,
+  anchor,
+  anchorLabel,
+  variant = "team",
+} = Astro.props;
+---
+
+<section class:list={["editorial-hero", variant]}>
+  <div class="hero-copy">
+    <p class="eyebrow">{kicker}</p><h1>{title}</h1><p class="description">
+      {description}
+    </p>{
+      anchor && (
+        <a href={anchor} class="hero-link">
+          {anchorLabel}{" "}
+          <span class="hero-link-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </a>
+      )
+    }
+  </div>
+  <div class="art">
+    <img
+      src={image}
+      alt={alt}
+      width="1536"
+      height="1024"
+      fetchpriority="high"
+    /><div class="animated-margin" aria-hidden="true">
+      <EditorialDoodle kind={variant === "team" ? "notes" : "plant"} />
+    </div>
+  </div>
+</section>
+<style>
+  .editorial-hero {
+    max-width: 1376px;
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding: 65px 24px 76px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: #75717b;
+    margin-bottom: 25px;
+  }
+  h1 {
+    font-size: clamp(48px, 5.3vw, 78px);
+    font-weight: 500;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .description {
+    font-size: 21px;
+    line-height: 1.65;
+    color: #555864;
+    max-width: 540px;
+    margin-top: 28px;
+  }
+  .hero-link {
+    display: inline-flex;
+    gap: 25px;
+    align-items: center;
+    font-size: 17px;
+    color: #2430f4;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    margin-top: 30px;
+  }
+  .careers .hero-link {
+    color: #252737;
+    text-decoration: none;
+    gap: 18px;
+    font-weight: 500;
+  }
+  .careers .hero-link-arrow {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid #d5cec5;
+    border-radius: 50%;
+    background: linear-gradient(155deg, #ffffff 0%, #faf6ef 50%, #eee6db 100%);
+    box-shadow:
+      inset 0 2px 1px #ffffff,
+      inset 0 -1px 2px #d4cabe80,
+      0 3px 0 #cfc6bb,
+      0 5px 8px #2b243015;
+    color: #343244;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    transition:
+      transform 0.18s,
+      box-shadow 0.18s;
+  }
+  .careers .hero-link:hover .hero-link-arrow,
+  .careers .hero-link:focus-visible .hero-link-arrow {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 1px #ffffff,
+      inset 0 -1px 2px #d4cabe80,
+      0 2px 0 #cfc6bb,
+      0 3px 5px #2b243015;
+  }
+  .careers .hero-link:active .hero-link-arrow {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 1px 3px #bfb4a650,
+      0 0 0 #cfc6bb;
+  }
+  .art {
+    position: relative;
+  }
+  .art > img {
+    width: 100%;
+    height: auto;
+  }
+  .animated-margin {
+    position: absolute;
+    right: -12px;
+    bottom: -16px;
+    transform: rotate(7deg);
+  }
+  .animated-margin :global(.doodle) {
+    width: 92px;
+    height: 78px;
+  }
+  .careers .animated-margin {
+    right: 2%;
+    bottom: 0;
+  }
+  @media (max-width: 900px) {
+    .editorial-hero {
+      padding: 40px 0 55px;
+      gap: 28px;
+    }
+    h1 {
+      font-size: 55px;
+    }
+    .description {
+      font-size: 18px;
+    }
+    .animated-margin :global(.doodle) {
+      width: 75px;
+      height: 63px;
+    }
+  }
+  @media (max-width: 640px) {
+    .editorial-hero {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+    h1 {
+      font-size: 50px;
+    }
+    .art {
+      max-width: 440px;
+      width: 100%;
+      margin: auto;
+    }
+    .animated-margin {
+      right: 0;
+      bottom: -16px;
+    }
+  }
+</style>
